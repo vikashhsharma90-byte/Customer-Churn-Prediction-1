@@ -1,5 +1,11 @@
 # Customer Churn Prediction
 
+## Live Demo
+
+**Try the application here:** 
+https://customer-churn-prediction-tkfjripumps5ngbsbjqb5j.streamlit.app/
+
+
 ## Overview
 This project predicts whether a customer is likely to churn using Machine Learning.
 
