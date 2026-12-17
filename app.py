@@ -144,53 +144,32 @@ if st.button("Predict Churn"):
         "TotalCharges": [TotalCharges]
     })
 
-    # Manual encoding
-    sample["gender"] = sample["gender"].map({"Female": 0, "Male": 1})
-    sample["Partner"] = sample["Partner"].map({"No": 0, "Yes": 1})
-    sample["Dependents"] = sample["Dependents"].map({"No": 0, "Yes": 1})
-    sample["PhoneService"] = sample["PhoneService"].map({"No": 0, "Yes": 1})
-    sample["PaperlessBilling"] = sample["PaperlessBilling"].map({"No": 0, "Yes": 1})
-
-    sample["MultipleLines"] = sample["MultipleLines"].map({
-        "No": 0,
-        "Yes": 1,
-        "No phone service": 2
-    })
-
-    sample["InternetService"] = sample["InternetService"].map({
-        "DSL": 0,
-        "Fiber optic": 1,
-        "No": 2
-    })
-
-    yes_no = {
-        "No": 0,
-        "Yes": 1,
-        "No internet service": 2
+    # Encoding: same numbers as LabelEncoder used in training (alphabetical order)
+    categories = {
+        "gender": ["Female", "Male"],
+        "Partner": ["No", "Yes"],
+        "Dependents": ["No", "Yes"],
+        "PhoneService": ["No", "Yes"],
+        "MultipleLines": ["No", "No phone service", "Yes"],
+        "InternetService": ["DSL", "Fiber optic", "No"],
+        "OnlineSecurity": ["No", "No internet service", "Yes"],
+        "OnlineBackup": ["No", "No internet service", "Yes"],
+        "DeviceProtection": ["No", "No internet service", "Yes"],
+        "TechSupport": ["No", "No internet service", "Yes"],
+        "StreamingTV": ["No", "No internet service", "Yes"],
+        "StreamingMovies": ["No", "No internet service", "Yes"],
+        "Contract": ["Month-to-month", "One year", "Two year"],
+        "PaperlessBilling": ["No", "Yes"],
+        "PaymentMethod": [
+            "Bank transfer (automatic)",
+            "Credit card (automatic)",
+            "Electronic check",
+            "Mailed check",
+        ],
     }
 
-    for col in [
-        "OnlineSecurity",
-        "OnlineBackup",
-        "DeviceProtection",
-        "TechSupport",
-        "StreamingTV",
-        "StreamingMovies"
-    ]:
-        sample[col] = sample[col].map(yes_no)
-
-    sample["Contract"] = sample["Contract"].map({
-        "Month-to-month": 0,
-        "One year": 1,
-        "Two year": 2
-    })
-
-    sample["PaymentMethod"] = sample["PaymentMethod"].map({
-        "Electronic check": 0,
-        "Mailed check": 1,
-        "Bank transfer (automatic)": 2,
-        "Credit card (automatic)": 3
-    })
+    for col, values in categories.items():
+        sample[col] = sample[col].map({value: i for i, value in enumerate(values)})
 
     # Arrange columns exactly as training data
     sample = sample[columns]
